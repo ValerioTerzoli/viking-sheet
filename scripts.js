@@ -253,6 +253,12 @@ function rollWithStats(statOne, statTwo) {
         display.innerHTML += `\nAdrenaline: `;
         total += rollDice(adrenaline);
     }
+    const extraDiceCounter = document.getElementById("extraDice");
+    console.log(extraDiceCounter.valueAsNumber);
+    if(!(extraDiceCounter.valueAsNumber == 0)) {
+        display.innerHTML += `\nExtra: `;
+        total += rollDice(extraDice.valueAsNumber);
+    }
     if(newApproachCheckbox.checked) {
         display.innerHTML += `\nNew Approach: `;
         total += rollDice(1);
@@ -269,8 +275,7 @@ function getStat(array, string) {
     array.find((element) => element.name === string);
 }
 
-let none = {};
-
+const none = {};
 let currentBigStat = none;
 document.getElementById("statOne").addEventListener("change", (e) => {
     if(e.target.value == "None") currentBigStat = none;
@@ -282,5 +287,8 @@ document.getElementById("statTwo").addEventListener("change", (e) => {
     if(e.target.value == "None") currentSmallStat = none;
     else currentSmallStat = statsSmall.find((element) => element.name === e.target.value);
 });
+
+
+
 
 document.getElementById("rollBtn").addEventListener("click", () => rollWithStats(currentBigStat, currentSmallStat)); 

@@ -28,14 +28,14 @@
                     <!--5 li to signify armor points-->
                     <li></li><li></li><li></li><li></li><li></li>
                 </ul>
-                <input type="number" id="shieldValue">
+                <input type="number" value="0" min="0" id="shieldValue">
                 <div id="shieldDurabilityContainer">
-                    <input type="number" id="current">
-                    <input type="number" id="max">
+                    <input type="number" value="0" min="0" id="current">
+                    <input type="number" value="0" min="0" id="max">
                 </div>
                 <div id="reflexContainer">
-                    <input type="number" id="current">
-                    <input type="number" id="max">
+                    <input type="number" value="0" min="0" id="current">
+                    <input type="number" value="0" min="0" id="max">
                 </div>
             </div>
         </div>
@@ -161,6 +161,7 @@
     </div>
     <div id="diceRoller">
         <select id="statOne" name="statOne">
+            <option value="None">None</option>
             <option value="Strength">Strength</option>
             <option value="Knowledge">Knowledge</option>
             <option value="Tenacity">Tenacity</option>
@@ -169,6 +170,7 @@
         </select>
         <div>+</div>
         <select id="statTwo" name="statTwo">
+            <option value="None">None</option>
             <option value="Precision">Precision</option>
             <option value="Athletics">Athletics</option>
             <option value="Brawl">Brawl</option>
@@ -189,6 +191,7 @@
         <label for="newApproach">New Approach
             <input type="checkbox" id="newApproach" value="true">
         </label>
+        <input type="number" value="0" min="0" id="extraDice">Extra
         <button id="rollBtn">
             <?xml version="1.0" encoding="UTF-8" standalone="no"?>
                 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
