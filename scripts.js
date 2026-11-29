@@ -204,7 +204,10 @@ document.getElementById("reset").addEventListener("click", () => {
 //dice roller
 const display = document.getElementById("display");
 const displayFinal = document.getElementById("displayFinal");
-const newApproachCheckbox = document.getElementById("newApproach");
+const newApproachBtn = document.getElementById("newApproach");
+newApproachBtn.addEventListener("click", () => {
+    newApproachBtn.classList.toggle("newActive");
+})
 
 let exploded = 0;
 function rollDice(n){
@@ -239,7 +242,7 @@ function rollWithStats(statOne, statTwo) {
     display.innerHTML = "";
     let total = 0;
     if(!(statOne.name == undefined)){
-        display.innerHTML += `${statOne.name}: `;
+        display.innerHTML += `\n${statOne.name}: `;
         total += rollDice(statOne.value);
     }
     if(!(statTwo.name == undefined)){
@@ -253,13 +256,11 @@ function rollWithStats(statOne, statTwo) {
         display.innerHTML += `\nAdrenaline: `;
         total += rollDice(adrenaline);
     }
-    const extraDiceCounter = document.getElementById("extraDice");
-    console.log(extraDiceCounter.valueAsNumber);
-    if(!(extraDiceCounter.valueAsNumber == 0)) {
+    if(!(document.getElementById("extraDice").valueAsNumber == 0)) {
         display.innerHTML += `\nExtra: `;
-        total += rollDice(extraDice.valueAsNumber);
+        total += rollDice(document.getElementById("extraDice").valueAsNumber);
     }
-    if(newApproachCheckbox.checked) {
+    if(newApproachBtn.classList.contains("newActive")) {
         display.innerHTML += `\nNew Approach: `;
         total += rollDice(1);
     }
@@ -269,10 +270,6 @@ function rollWithStats(statOne, statTwo) {
     }
     displayFinal.innerHTML = `Total: ${total}`;
     displayFinal.innerHTML += `\nIncrements: ${Math.floor(total / 10)}`;
-}
-
-function getStat(array, string) {
-    array.find((element) => element.name === string);
 }
 
 const none = {};
