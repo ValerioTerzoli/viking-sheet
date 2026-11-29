@@ -260,6 +260,7 @@ textarea {
     grid-template-areas: 
     ". ."
     ". ."
+    "passToCounter passToCounter"
     "roll roll"
     "display display"
     "fDisplay fDisplay";
@@ -275,12 +276,17 @@ textarea {
     padding: 5px;
 }
 
+#passToCounter {
+    grid-area: passToCounter;
+    width: 90%;
+}
+
 .newActive {
     background-color: rgba(86, 86, 86, 0.661);
     color: rgb(193, 193, 193);
 }
 
-#extraDice {
+#extraDice, #increments {
     font-size: large;
     text-align: center;
 }
@@ -305,4 +311,9 @@ textarea {
 #display, #displayFinal {
     white-space: pre-line;
 }
+
+
+
+
+
 

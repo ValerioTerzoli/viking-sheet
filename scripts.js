@@ -208,7 +208,10 @@ const newApproachBtn = document.getElementById("newApproach");
 newApproachBtn.addEventListener("click", () => {
     newApproachBtn.classList.toggle("newActive");
 })
-
+const passToCounterBtn = document.getElementById("passToCounter");
+passToCounterBtn.addEventListener("click", () => {
+    passToCounterBtn.classList.toggle("newActive");
+})
 let exploded = 0;
 function rollDice(n){
     let total = 0;
@@ -270,6 +273,9 @@ function rollWithStats(statOne, statTwo) {
     }
     displayFinal.innerHTML = `Total: ${total}`;
     displayFinal.innerHTML += `\nIncrements: ${Math.floor(total / 10)}`;
+    if(passToCounterBtn.classList.contains("newActive")) {
+        document.getElementById("increments").value = Math.floor(total / 10);
+    }
 }
 
 const none = {};
