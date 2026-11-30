@@ -9,11 +9,15 @@
 </head>
 <body>
     <div id="header">
-        <a>CHARACTER SHEET</a>
-        <a href="pages/keywords.html">RULES</a>
-        <a href="pages/map.html">MAP</a>
-        <a id="save">SAVE</a>
-        <a id="reset">RESET</a>
+        <div class="left">
+            <a id="save">SAVE</a>
+            <a id="reset">RESET</a>
+        </div>
+        <div class="right">
+            <a>CHARACTER SHEET</a>
+            <a href="pages/rules.html">RULES</a>
+            <a href="pages/map.html">MAP</a>
+        </div>
     </div>
     <div id="sheet">
         <div id="topSheetContainer">
@@ -156,7 +160,7 @@
         </div>
         <div id="text">
             <textarea></textarea>
-            <textarea id="right"></textarea>
+            <textarea id="rightText"></textarea>
         </div>
     </div>
     <div id="diceRoller">

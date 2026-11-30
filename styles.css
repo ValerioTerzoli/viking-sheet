@@ -27,18 +27,35 @@ ul {
 #header {
     grid-area: header;
     display: flex;
+    justify-content: space-between;
     background-color: rgb(64, 64, 64);
 }
 
-#header a {
+.right, .left {
     box-sizing: border-box;
-    justify-content: start;
+    flex: 1;
+    display: flex;
+}
+
+.right {
+    justify-content: flex-end;
+}
+
+a {
+    box-sizing: border-box;
     border: none;
     color: white;
     background-color: rgb(64, 64, 64);
     text-decoration: none;
     padding: 15px 32px;
+}
+
+.left a {
     border-right: 1px solid white;
+}
+
+.right a {
+    border-left: 1px solid white;
 }
 
 #sheet {
@@ -245,7 +262,7 @@ textarea {
     font-size: medium;
 }
 
-#right {
+#rightText {
     text-align: right;
 }
 

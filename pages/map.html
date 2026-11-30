@@ -27,20 +27,20 @@
         }
 
         #header {
-            flex: 0 0 auto;
+            grid-area: header;
             display: flex;
+            justify-content: flex-end;
             background-color: rgb(64, 64, 64);
         }
 
-        #header a {
+        a {
             box-sizing: border-box;
-            justify-content: start;
             border: none;
             color: white;
             background-color: rgb(64, 64, 64);
             text-decoration: none;
             padding: 15px 32px;
-            border-right: 1px solid white;
+            border-left: 1px solid white;
         }
         
         #map {
@@ -56,7 +56,7 @@
 <body>
     <div id="header">
         <a href="../index.html">CHARACTER SHEET</a>
-        <a href="keywords.html">RULES</a>
+        <a href="rules.html">RULES</a>
         <a>MAP</a>
     </div>
     <div id="map"><img src="Midgard_3.jpg"></div>
