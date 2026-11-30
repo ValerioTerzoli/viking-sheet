@@ -274,7 +274,7 @@ function rollWithStats(statOne, statTwo) {
     displayFinal.innerHTML = `Total: ${total}`;
     displayFinal.innerHTML += `\nIncrements: ${Math.floor(total / 10)}`;
     if(passToCounterBtn.classList.contains("newActive")) {
-        document.getElementById("increments").value = Math.floor(total / 10);
+        document.getElementById("incrementCounter").value = Math.floor(total / 10);
     }
 }
 

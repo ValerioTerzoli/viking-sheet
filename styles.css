@@ -13,10 +13,12 @@ body {
     display: grid;
     background-color: rgb(106, 106, 106);
     grid-template-columns: 7fr 2fr;
-    grid-template-rows: 1fr 100vh;
+    grid-template-rows: auto 1fr;
     grid-template-areas: 
     "header header"
     "sheet  diceRoller";
+    height: 100vh;
+    overflow: hidden;
 }
 
 ul {
@@ -59,10 +61,9 @@ a {
 }
 
 #sheet {
-    height: fit-content;
     grid-area: sheet;
     background-color: rgb(106, 106, 106);
-
+    overflow-y: auto;
 }
 
 #topSheetContainer {
@@ -267,13 +268,20 @@ textarea {
 }
 
 #diceRoller {
+    background-color: rgb(122, 122, 122);
+    border-left: 5px solid rgba(0, 0, 0, 0.435);
+    padding: 10px;
     grid-area: diceRoller;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#topRoller {
+    flex: 0 0 auto;
     display: grid;
     grid-template-columns: repeat(2, 50%);
     grid-template-rows: repeat(auto-fill, minmax(0, auto));
-    background-color: rgb(122, 122, 122);
-    padding: 10px;
-    border-left: 5px solid rgba(0, 0, 0, 0.435);
     grid-template-areas: 
     ". ."
     ". ."
@@ -289,6 +297,8 @@ textarea {
     font-family: 'Megrim', sans-serif;
     box-sizing: border-box;
     width: 90%;
+    height: 3.5rem;
+    font-size: 1rem;
     margin: 10px;
     padding: 5px;
 }
@@ -311,6 +321,7 @@ textarea {
 #rollBtn {
     grid-area: roll;
     width: 60%;
+    height: 7rem;
     align-self: center;
     justify-self: center;
     padding-bottom: 0;
@@ -327,8 +338,32 @@ textarea {
 
 #display, #displayFinal {
     white-space: pre-line;
+    font-size: 1.3rem;
 }
 
 #increments {
+    font-size: 2rem;
+}
+
+#incrementCounter {
     width: 5rem;
+    height: 4rem;
+    text-align: center;
+    font-size: 2rem;
+}
+
+#diceRoller img {
+    width: 80%;
+}
+
+#statusCounters {
+    display: grid;
+    grid-template-columns: repeat(4, 25%);
+    place-items: center;
+}
+
+#statusCounters .diceInput {
+    width: 50%;
+    text-align: center;
+    font-size: 1.5rem;
 }
