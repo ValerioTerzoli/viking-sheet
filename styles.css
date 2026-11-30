@@ -238,7 +238,7 @@ ul {
 textarea {
     resize: none;
     field-sizing: content;
-    width: 25rem;
+    width: 45%;
     border: 0;
     background-color: gray;
     font-family: 'Megrim', sans-serif;
@@ -278,7 +278,7 @@ textarea {
 
 #passToCounter {
     grid-area: passToCounter;
-    width: 90%;
+    width: 95%;
 }
 
 .newActive {
@@ -312,8 +312,6 @@ textarea {
     white-space: pre-line;
 }
 
-
-
-
-
-
+#increments {
+    width: 5rem;
+}
