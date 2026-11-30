@@ -4,8 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pongers | Map</title>
-    <link rel="stylesheet" href="../styles.css">
-    <script src="../scripts.js"></script>
+    <style>
+        @font-face {
+        font-family: 'Megrim';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('https://cdn.jsdelivr.net/fontsource/fonts/megrim@5.3.0/latin-400-normal.woff2') format('woff2');
+        } 
+
+        html, body {
+            height: 100%;
+        }
+        body {
+            font-family: 'Megrim', sans-serif;
+            padding: 0;
+            margin: 0;
+            background-color: rgb(106, 106, 106);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #header {
+            flex: 0 0 auto;
+            display: flex;
+            background-color: rgb(64, 64, 64);
+        }
+
+        #header a {
+            box-sizing: border-box;
+            justify-content: start;
+            border: none;
+            color: white;
+            background-color: rgb(64, 64, 64);
+            text-decoration: none;
+            padding: 15px 32px;
+            border-right: 1px solid white;
+        }
+        
+        #map {
+            flex: 1;
+            overflow: auto;
+        }
+
+        img {
+            width: 100%;
+        }
+    </style>
 </head>
 <body>
     <div id="header">
@@ -13,5 +59,41 @@
         <a href="keywords.html">KEYWORDS</a>
         <a>MAP</a>
     </div>
+    <div id="map"><img src="Midgard_3.jpg"></div>
 </body>
+<script>
+    const map = document.getElementById('map');
+    const img = map.querySelector('img');
+    let scale = 1;
+
+    map.addEventListener('wheel', (e) => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -0.1 : 0.1;
+        scale = Math.min(Math.max(scale + delta, 0.5), 5);
+        img.style.transform = `scale(${scale})`;
+        img.style.transformOrigin = 'top left';
+    }, { passive: false });
+    let isPanning = false;
+    let startX, startY, scrollLeft, scrollTop;
+
+    map.addEventListener('mousedown', (e) => {
+        if (e.button !== 1) return; // middle click only
+        isPanning = true;
+        startX = e.pageX - map.offsetLeft;
+        startY = e.pageY - map.offsetTop;
+        scrollLeft = map.scrollLeft;
+        scrollTop = map.scrollTop;
+        e.preventDefault();
+    });
+
+    map.addEventListener('mousemove', (e) => {
+        if (!isPanning) return;
+        e.preventDefault();
+        map.scrollLeft = scrollLeft - (e.pageX - map.offsetLeft - startX);
+        map.scrollTop  = scrollTop  - (e.pageY - map.offsetTop  - startY);
+    });
+
+    document.addEventListener('mouseup', () => { isPanning = false; });   
+</script>
 </html>
