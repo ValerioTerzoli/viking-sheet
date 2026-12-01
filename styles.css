@@ -88,6 +88,14 @@ a {
     width: 30px;
     border-radius: 50%;
     border: 1px solid black;
+    position: relative;
+}
+
+.boneBreak {
+    background-image: url('images/brokenBone.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
 #defenceContainer {
