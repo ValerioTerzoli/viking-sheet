@@ -234,11 +234,11 @@ const displayFinal = document.getElementById("displayFinal");
 const newApproachBtn = document.getElementById("newApproach");
 newApproachBtn.addEventListener("click", () => {
     newApproachBtn.classList.toggle("newActive");
-})
+});
 const passToCounterBtn = document.getElementById("passToCounter");
 passToCounterBtn.addEventListener("click", () => {
     passToCounterBtn.classList.toggle("newActive");
-})
+});
 let exploded = 0;
 function rollDice(n){
     let total = 0;
@@ -342,15 +342,32 @@ document.querySelectorAll("textarea").forEach(ta => {
 });
 
 
-//new turn
-document.getElementById("newTurn").addEventListener("click", () => {
-    if(confirm("Start new turn?")) {
-        document.querySelector("#reflexContainer #current").value = document.querySelector("#reflexContainer #max").value;
-        document.getElementById("incrementCounter").value = 0;
-        document.querySelectorAll("#statusCounters input[type='number']").forEach(counter => {
-            if(counter.value < 2) counter.value = 0;
-            else counter.value = counter.value - 2;
-        });
-        save();
+
+//stun
+document.getElementById("stunImg").addEventListener("click", () => {
+    const stunCounter = document.getElementById("stun");
+    if(stunCounter.value > 0) {
+        if(confirm("Update stun?")) {
+            if(document.getElementById("incrementCounter").value < stunCounter.value) document.getElementById("incrementCounter").value = 0;
+            else document.getElementById("incrementCounter").value = document.getElementById("incrementCounter").value - stunCounter.value;
+            if(stunCounter.value < 2) stunCounter.value = 0;
+            else stunCounter.value = stunCounter.value - 2;
+        }
     }
+});
+
+
+//prone
+const proneBtn = document.getElementById("knockdown");
+proneBtn.addEventListener("click", () => {
+    if(proneBtn.classList.contains("newActive")) {
+        if(document.getElementById("incrementCounter").value >= 2) {
+            if(confirm("Spend 2 increments to get up?")) {
+                document.getElementById("incrementCounter").value = document.getElementById("incrementCounter").value - 2;
+                proneBtn.classList.toggle("newActive");
+            }
+        }
+        else alert("Not enough increments to get up");
+    }
+    else proneBtn.classList.toggle("newActive");
 });
