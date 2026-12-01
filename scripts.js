@@ -256,15 +256,6 @@ function rollWithStats(statOne, statTwo) {
         total += rollDice(statTwo.value);
         isFirstLine = false;
     }
-    if(HP.value <= 24) {
-        if(!isFirstLine) display.innerHTML += `\n`;
-        let adrenaline = 1;
-        if(HP.value <=12) adrenaline++;
-        if(HP.value <=6) adrenaline++;
-        display.innerHTML += `Adrenaline: `;
-        total += rollDice(adrenaline);
-        isFirstLine = false;
-    }
     if(!(document.getElementById("extraDice").valueAsNumber == 0)) {
         if(!isFirstLine) display.innerHTML += `\n`;
         display.innerHTML += `Extra: `;

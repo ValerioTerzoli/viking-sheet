@@ -76,7 +76,7 @@ a {
     margin: 0;
     padding: 20px;
     display: grid;
-    grid-template-columns: repeat(15, 30px);
+    grid-template-columns: repeat(25, 30px);
     justify-content: start;
 }
 
