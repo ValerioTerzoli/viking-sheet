@@ -340,3 +340,17 @@ document.querySelectorAll("input[type='number']").forEach(input => {
 document.querySelectorAll("textarea").forEach(ta => {
     ta.addEventListener("input", save);
 });
+
+
+//new turn
+document.getElementById("newTurn").addEventListener("click", () => {
+    if(confirm("Start new turn?")) {
+        document.querySelector("#reflexContainer #current").value = document.querySelector("#reflexContainer #max").value;
+        document.getElementById("incrementCounter").value = 0;
+        document.querySelectorAll("#statusCounters input[type='number']").forEach(counter => {
+            if(counter.value < 2) counter.value = 0;
+            else counter.value = counter.value - 2;
+        });
+        save();
+    }
+});
