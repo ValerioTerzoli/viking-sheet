@@ -21,7 +21,8 @@ function addToggleCounters(obj){
                     if(!(obj.value === undefined)) obj.value = i + 1;
                 });
             }
-        })
+            save();
+        });
     });
 }
 
@@ -134,27 +135,32 @@ const allGroups = [
 ];
 
 // --- SAVE ---
-document.getElementById("save").addEventListener("click", () => {
-    if (confirm("Save?")) {
-        const data = {};
+function save() {
+    const data = {};
 
-        allGroups.forEach(({ key, obj }) => {
-            data[key] = obj.counters.filter(c => c.classList.contains("active")).length;
-        });
+    allGroups.forEach(({ key, obj }) => {
+        data[key] = obj.counters.filter(c => c.classList.contains("active")).length;
+    });
 
-        const textareas = document.querySelectorAll("#text textarea");
-        data["text_0"] = textareas[0].value;
-        data["text_1"] = textareas[1].value;
+    const textareas = document.querySelectorAll("#text textarea");
+    data["text_0"] = textareas[0].value;
+    data["text_1"] = textareas[1].value;
 
-        data["shieldValue"] = document.getElementById("shieldValue").value;
-        data["shieldCurrent"] = document.querySelector("#shieldDurabilityContainer #current").value;
-        data["shieldMax"] = document.querySelector("#shieldDurabilityContainer #max").value;
-        data["reflexCurrent"] = document.querySelector("#reflexContainer #current").value;
-        data["reflexMax"] = document.querySelector("#reflexContainer #max").value;
+    data["shieldValue"] = document.getElementById("shieldValue").value;
+    data["shieldCurrent"] = document.querySelector("#shieldDurabilityContainer #current").value;
+    data["shieldMax"] = document.querySelector("#shieldDurabilityContainer #max").value;
+    data["reflexCurrent"] = document.querySelector("#reflexContainer #current").value;
+    data["reflexMax"] = document.querySelector("#reflexContainer #max").value;
 
-        localStorage.setItem("pongersSheet", JSON.stringify(data));
-    }
-});
+    data["incrementCounter"] = document.getElementById("incrementCounter").value;
+    data["stun"] = document.getElementById("stun").value;
+    data["knockdown"] = document.getElementById("knockdown").value;
+    data["bleed"] = document.getElementById("bleed").value;
+    data["burn"] = document.getElementById("burn").value;
+
+    localStorage.setItem("pongersSheet", JSON.stringify(data));
+}
+
 
 // --- RESTORE ---
 function restore() {
@@ -177,6 +183,12 @@ function restore() {
     if (data["shieldMax"]) document.querySelector("#shieldDurabilityContainer #max").value = data["shieldMax"];
     if (data["reflexCurrent"]) document.querySelector("#reflexContainer #current").value = data["reflexCurrent"];
     if (data["reflexMax"]) document.querySelector("#reflexContainer #max").value = data["reflexMax"];
+
+    if (data["incrementCounter"]) document.getElementById("incrementCounter").value = data["incrementCounter"];
+    if (data["stun"]) document.getElementById("stun").value = data["stun"];
+    if (data["knockdown"]) document.getElementById("knockdown").value = data["knockdown"];
+    if (data["bleed"]) document.getElementById("bleed").value = data["bleed"];
+    if (data["burn"]) document.getElementById("burn").value = data["burn"];
 }
 
 restore();
@@ -191,13 +203,28 @@ function reset() {
     document.querySelectorAll("#sheet input[type='number']").forEach(input => input.value = "");
     document.querySelectorAll("#text textarea").forEach(ta => ta.value = "");
 
+    document.getElementById("extraDice").value = "0";
+    document.getElementById("incrementCounter").value = "0";
+    document.getElementById("stun").value = "0";
+    document.getElementById("knockdown").value = "0";
+    document.getElementById("bleed").value = "0";
+    document.getElementById("burn").value = "0";
+
+    document.getElementById("statOne").value = "None";
+    document.getElementById("statTwo").value = "None";
+    currentBigStat = none;
+    currentSmallStat = none;
+
+    newApproachBtn.classList.remove("newActive");
+    passToCounterBtn.classList.remove("newActive");
+
     localStorage.removeItem("pongersSheet");
     window.location.reload(true);
 }
 
 document.getElementById("reset").addEventListener("click", () => {
     if (confirm("Reset all values?")) reset();
-});   
+});  
 
 
 
@@ -287,6 +314,7 @@ function rollWithStats(statOne, statTwo) {
     displayFinal.innerHTML += `\nIncrements: ${Math.floor(total / 10)}`;
     if(passToCounterBtn.classList.contains("newActive")) {
         document.getElementById("incrementCounter").value = Math.floor(total / 10);
+        save();
     }
 }
 
@@ -303,7 +331,12 @@ document.getElementById("statTwo").addEventListener("change", (e) => {
     else currentSmallStat = statsSmall.find((element) => element.name === e.target.value);
 });
 
-
-
-
 document.getElementById("rollBtn").addEventListener("click", () => rollWithStats(currentBigStat, currentSmallStat)); 
+
+document.querySelectorAll("input[type='number']").forEach(input => {
+    input.addEventListener("input", save);
+});
+
+document.querySelectorAll("textarea").forEach(ta => {
+    ta.addEventListener("input", save);
+});
