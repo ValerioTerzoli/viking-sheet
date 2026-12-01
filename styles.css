@@ -297,8 +297,8 @@ textarea {
     font-family: 'Megrim', sans-serif;
     box-sizing: border-box;
     width: 90%;
-    height: 3.5rem;
-    font-size: 1.3rem;
+    height: 70%;
+    font-size: clamp(1rem, calc(0.5rem + 0.5vw), 1.2rem);
     margin: 10px;
     padding: 5px;
 }
@@ -321,14 +321,15 @@ textarea {
 #rollBtn {
     grid-area: roll;
     width: 60%;
-    height: 7rem;
+    height: 65%;
     align-self: center;
     justify-self: center;
-    padding-bottom: 0;
+    margin: 0;
 }
 
 #display {
     grid-area: display;
+    padding-top: 0;
 }
 
 #displayFinal {
@@ -338,7 +339,7 @@ textarea {
 
 #display, #displayFinal {
     white-space: pre-line;
-    font-size: 1.3rem;
+    font-size: clamp(1rem, calc(0.7rem + 0.5vw), 1.3rem);
 }
 
 #increments {
