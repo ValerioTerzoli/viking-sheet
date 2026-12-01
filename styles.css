@@ -284,10 +284,6 @@ textarea {
     font-size: medium;
 }
 
-#rightText {
-    text-align: right;
-}
-
 #diceRoller {
     background-color: rgb(122, 122, 122);
     border-left: 5px solid rgba(0, 0, 0, 0.435);
