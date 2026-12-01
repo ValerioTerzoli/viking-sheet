@@ -39,18 +39,18 @@
             <p>Tentare una manovra costa 2 incrementi indipendentemente se vada a segno o meno, questa provoca un check contrapposto tra un valore fisso di un nemico e un tiro 
                 del giocatore. Il giocatore sarà sempre l'unico a tirare sia che esso sia l'attaccante o il difensore, contro il valore fisso del nemico. 
                 Le statistiche per i check devono essere coerenti con il tipo di manovra, di norma si usa la statistica principale scelta nell'approccio 
-                ( come Strenght o Tenacity) + una secondaria come ( Brawl o Combat) a dipendenza dell'uso di armi o meno nella manovra. Per avere successo una manovra deve avere 
-                il valore dell'attaccante superiore a quello del difensore, nel pareggio il difensore vince il check. Molte manovre sono presenti come Keyword, 
+                ( come <b>Strenght</b> o <b>Tenacity</b>) + una secondaria come (<b>Brawl</b> o <b>Combat</b>) a dipendenza dell'uso di armi o meno nella manovra. Per avere successo una manovra deve avere 
+                il valore dell'attaccante superiore a quello del difensore, nel pareggio il difensore vince il check. Molte manovre sono presenti come <b>Keyword</b>, 
                 ciò non deve limitare la scelta creativa del giocatore a poter creare nuove manovre sul momento, pertanto che queste costino sempre incrementi e 
                 richiedano una prova.</p>
         </div>
         <div class="section">
             <h3>Status</h3>
-            <p>Un individuo può essere affetto da più status diversi contemporaneamente, ma non può avere più istanze dello stesso status eccetto se quest'ultimo ha la regola X che permette di accumularlo.</p>
+            <p>Un individuo può essere affetto da più status diversi contemporaneamente, ma non può avere più istanze dello stesso status eccetto se quest'ultimo ha la regola <b>X</b> che permette di accumularlo.</p>
         </div>
         <div class="section">
             <h3>Azioni Sincronizzate</h3>
-            <p>Per effettuare una azione sincronizzata bisogna fare un check di coerenza, ( la regola TWIN BONDED ignora questo check). Se nel check di Confidence e Empathy, 
+            <p>Per effettuare una azione sincronizzata bisogna fare un check di coerenza, ( la regola <b>TWIN BONDED</b> ignora questo check). Se nel check di <b>Confidence</b> e <b>Empathy</b>, 
                 si ottiene lo stesso numero di incrementi o la sola differenza di un incremento si conta come coordinati, altrimenti come scoordinati. 
                 Se il numero di incrementi è identico, per l'estrema coordinazione si ottiene un incremento aggiuntivo. Se si è scoordinati l'azione successiva avverrà non 
                 in sincrono.</p>
@@ -59,7 +59,7 @@
         <h1 id="defence">Defence</h1>
         <div class="section">
             <h3>Armor</h3>
-            <p>Togli X incrementi di danno da ogni attacco a subito, dove X è il valore della armatura. Se sommando armatura, scudo e incrementi difensivi il danno eccede il 
+            <p>Togli <b>X</b> incrementi di danno da ogni attacco a subito, dove <b>X</b> è il valore della armatura. Se sommando armatura, scudo e incrementi difensivi il danno eccede il 
                 totale dell'armatura è considerata danneggiata. Se danneggiata dimezza il suo valore per difetto, le piastre ignorano questa regola. La maglia può essere 
                 riparata con il ferro, mentre le altre armature danneggiate non sono riparabili, le piastre escludono questa regola.</p>
             <table>
@@ -98,31 +98,33 @@
         </div>
         <div class="section">
             <h3>Shield</h3>
-            <p>Lo scudo aggiunge il suo valore X, dove X è il valore dello scudo, alla pool dei dadi difensivi e dell'armatura ad ogni attacco subito. 
-                Gli scudi possono dimezzare il danno di UNBLOCKABLE ma la loro durabilità subisce il doppio del valore che hanno dimezzato. 
-                Gli scudi si indeboliscono ad ogni uso, gli scudi in ferro sono esclusi.8+ Uno scudo risulta danneggiato se : Legno : blocca 10 danni o subisce uno 
-                SHIELD BREAKER Rinforzato : blocca 20 danni o subisce uno SHIELD BREAKER Ferro : non ha una durabilità, SHIELD BREAKER dimezza il valore di scudo per 
-                difetto Se danneggiati vengono considerati distrutti, gli scudi rinforzati possono essere riparati con ferro. </p>
+            <p>Lo scudo aggiunge il suo valore <b>X</b>, dove <b>X</b> è il valore dello scudo, alla pool dei dadi difensivi e dell'armatura ad ogni attacco subito. 
+                Gli scudi possono dimezzare il danno di <b>UNBLOCKABLE</b> ma la loro durabilità subisce il doppio del valore che hanno dimezzato. 
+                Gli scudi si indeboliscono ad ogni uso, gli scudi in ferro sono esclusi. Se danneggiati vengono considerati distrutti, gli scudi rinforzati possono essere riparati con ferro. </p>
             <table>
                 <tr>
                     <th>Valore</th>
                     <th>Materiale</th>
                     <th>Rarità</th>
+                    <th>durabilità</th>
                 </tr>
                 <tr>
                     <td>1</td>
                     <td>Legno</td>
                     <td>Comune</td>
+                    <td>10</td>
                 </tr>
                 <tr>
                     <td>2</td>
                     <td>Legno rinforzato con ferro</td>
                     <td>Raro</td>
+                    <td>20</td>
                 </tr>
                 <tr>
                     <td>3</td>
                     <td>Ferro</td>
                     <td>Scarsissimo</td>
+                    <td>∞</td>
                 </tr>
             </table>
             <p class="flavor">"Non ce compagno più fidato che del proprio scudo quando si è nel caos della battaglia"</p>
@@ -131,50 +133,50 @@
         <h1 id="manouvers">Manouvers</h1>
         <div class="section">
             <h3>Bash</h3>
-            <p>Manovra stordente, se questa va a segno, applichi lo status STUN . Usando uno scudo ottieni un bonus di 2 incrementi per la prova. 
-                Puoi usare questa manovra durante un tuo COUNTER ATTACK ignorando il costo di manovra.</p>
+            <p>Manovra stordente, se questa va a segno, applichi lo status <b>STUN</b>. Usando uno scudo ottieni un bonus di 2 incrementi per la prova. 
+                Puoi usare questa manovra durante un tuo <b>COUNTER ATTACK</b> ignorando il costo di manovra.</p>
             <p class="flavor">"Stunck, rumore di pallini stackati"</p>
         </div>
         <div class="section">
             <h3>Flip</h3>
-            <p>Manovra incapacitante, se questa va a segno il nemico si ritrova prono con lo status KNOCKBACK. Usando uno scudo ottieni un bonus 
-                di 2 incrementi per la prova. Puoi usare questa manovra durante un tuo COUNTER ATTACK ignorando il costo di manovra.</p>
+            <p>Manovra incapacitante, se questa va a segno il nemico si ritrova prono con lo status <b>KNOCKBACK</b>. Usando uno scudo ottieni un bonus 
+                di 2 incrementi per la prova. Puoi usare questa manovra durante un tuo <b>COUNTER ATTACK</b> ignorando il costo di manovra.</p>
             <p class="flavor">"Splashhhhh, seguito dalla tipica musica di un programma televisivo"</p>
         </div>
         <div class="section">
             <h3>Sventramento</h3>
-            <p>Puoi eseguire una manovra per fare sanguinare il bersaglio, se eseguita con successo il bersaglio ottiene lo Status BLEED X, 
-                dove X è 3 ma con modificatori esterni può aumentare. Si può eseguire questa manovra più volte aumentando il valore X dello status.</p>
+            <p>Puoi eseguire una manovra per fare sanguinare il bersaglio, se eseguita con successo il bersaglio ottiene lo Status <b>BLEED X</b>. 
+                Si può eseguire questa manovra più volte aumentando il valore dello status.</p>
             <p class="flavor">"Sangue per il dio del San... setting sbagliato"</p>
         </div>
 
         <h1 id="status">Status</h1>
         <div class="section">
             <h3>Stun X</h3>
-            <p>Chi è affetto dallo status STUN nel suo prossimo turno si trova con 5 accumuli di stordimento, ogni accumulo riduce i suoi incrementi di 1, 
-                ogni turno dopo avere perso gli incrementi riduce i suoi accumuli di 2. Si può applicare STUN solo a bersagli con 0 accumuli di stordimento, 
-                in quanto con 1 o più accumuli risultano già affetti dallo status. Provare una manovra contro un bersaglio affetto da STUN aggiunge un +2 incrementi 
+            <p>Chi è affetto dallo status <b>STUN</b> nel suo prossimo turno si trova con 5 accumuli di stordimento, ogni accumulo riduce i suoi incrementi di 1, 
+                ogni turno dopo avere perso gli incrementi riduce i suoi accumuli di 2. Si può applicare <b>STUN</b> solo a bersagli con 0 accumuli di stordimento, 
+                in quanto con 1 o più accumuli risultano già affetti dallo status. Provare una manovra contro un bersaglio affetto da <b>STUN</b> aggiunge un +2 incrementi 
                 alla prova. </p>
             <p class="flavor">"Patetico…"</p>
         </div>
         <div class="section">
             <h3>Knockback</h3>
-            <p>Chi è affetto dallo status KNOCKBACK è considerato prono a terra, non si possono bloccare attacchi con incrementi ma solo con lo scudo e 
-                l'armatura, nel suo prossimo turno al costo di 2 incrementi ci si può rialzare. Provare una manovra contro un bersaglio affetto da KNOCKBACK 
+            <p>Chi è affetto dallo status <b>KNOCKBACK</b> è considerato prono a terra, non si possono bloccare attacchi con incrementi ma solo con lo scudo e 
+                l'armatura, nel suo prossimo turno al costo di 2 incrementi ci si può rialzare. Provare una manovra contro un bersaglio affetto da <b>KNOCKBACK</b> 
                 aggiunge un +2 incrementi alla prova.</p>
             <p class="flavor">"Che disonore..."</p>
         </div>
         <div class="section">
             <h3>Bleed X</h3>
-            <p>Chi è affetto dallo status BLEED X, ottiene X accumuli di sanguinamento, ad ogni approccio il bersaglio subisce X danni prima di agire che ignorano incrementi 
+            <p>Chi è affetto dallo status <b>BLEED X</b>, ottiene <b>X</b> accumuli di sanguinamento, ad ogni approccio il bersaglio subisce <b>X</b> danni prima di agire che ignorano incrementi 
                 difensivi, scudi, armature e non possono essere bloccati in alcun modo. Dopo avere subito danni da sanguinamento gli accumuli si riducono di 2.</p>
             <p class="flavor">"Fratello stai perdendo sangue, sarebbe meglio fare qualcosa"</p>
         </div>
         <div class="section">
             <h3>Burn X</h3>
-            <p>Chi è affetto dallo status BURN X, riceve X accumuli di fuoco, all'inizio del suo turno subisce X danni e aumenta gli accumuli di 1, 
+            <p>Chi è affetto dallo status <b>BURN X</b>, riceve <b>X</b> accumuli di fuoco, all'inizio del suo turno subisce <b>X</b> danni e aumenta gli accumuli di 1, 
                 al raggiungimento di 5 accumuli questi invece aumentano di 3 ogni turno. Si possono ridurre gli accumuli con acqua, neve o rotolandosi 
-                dove ogni incremento speso riduce di 1 il valore X.</p>
+                dove ogni incremento speso riduce di 1 il valore <b>X</b>.</p>
             <p class="flavor">"Lavateli con il fuoco!"</p>
         </div>
         
@@ -187,48 +189,48 @@
         </div>
         <div class="section">
             <h3>Agile X</h3>
-            <p>Durante un approccio aggiungi X incrementi alla pool difensiva per ogni colpo inflitto o bloccato per la durata dell'approccio, 
+            <p>Durante un approccio aggiungi <b>X</b> incrementi alla pool difensiva per ogni colpo inflitto o bloccato per la durata dell'approccio, 
                 se in possesso di scudi si perde questa regola.</p>
             <p class="flavor">"Bisogna sfruttare ogni situazione per il proprio vantaggio"</p>
         </div>
         <div class="section">
             <h3>Feint X</h3>
-            <p>Durante un approccio, ad un attacco puoi applicare FEINT X, dove X sono gli incrementi di danno che il nemico perde nel suo prossimo attacco verso di te.</p>
+            <p>Durante un approccio, ad un attacco puoi applicare <b>FEINT X</b>, dove <b>X</b> sono gli incrementi di danno che il nemico perde nel suo prossimo attacco verso di te.</p>
             <p class="flavor">"Eh, volevi!"</p>
         </div>
         <div class="section">
             <h3>Guardian X</h3>
-            <p>Una volta per approccio quando un alleato vicino sta per subire un attacco, puoi subirlo al suo posto dove X sono gli incrementi difensivi 
+            <p>Una volta per approccio quando un alleato vicino sta per subire un attacco, puoi subirlo al suo posto dove <b>X</b> sono gli incrementi difensivi 
                 che guadagni per difenderti da quel colpo.</p>
             <p class="flavor">"Avere delle guardie serve a questo no?"</p>
         </div>
         <div class="section">
             <h3>Shield Breaker</h3>
-            <p>Una volta per approccio un tuo attacco applica SHIELD BREAKER, che ignora gli incrementi difensivi degli scudi, distrugge lo scudo, 
+            <p>Una volta per approccio un tuo attacco applica <b>SHIELD BREAKER</b>, che ignora gli incrementi difensivi degli scudi, distrugge lo scudo, 
                 eccetto gli scudi in ferro ai quali dimezza solo il loro valore di blocco per difetto.</p>
             <p class="flavor">"Non fanno più gli scudi di una volta"</p>
         </div>
         <div class="section">
             <h3>Parry</h3>
-            <p>Una volta per approccio puoi parare completamente un attacco ignorando tutti i suoi incrementi di danno. Un colpo con UNBLOCKABLE non può venire parato.</p>
+            <p>Una volta per approccio puoi parare completamente un attacco ignorando tutti i suoi incrementi di danno. Un colpo con <b>UNBLOCKABLE</b> non può venire parato.</p>
             <p class="flavor">"È tutto qui quello che sai fare?"</p>
         </div>
         <div class="section">
             <h3>Improved Parry</h3>
             <p>Durante un approccio puoi parare un attacco di ogni nemico, ignorando completamente i suoi incrementi di danno, limitando ad una volta per nemico. 
-                Un colpo con UNBLOCKABLE non può essere parato. </p>
+                Un colpo con <b>UNBLOCKABLE</b> non può essere parato. </p>
             <p class="flavor">"Pino Pini, Aaaaaaaaaaaaaaaaaaaah, fanculo Malenia"</p>
         </div>
         <div class="section">
             <h3>Unblockable</h3>
-            <p>Una volta per approccio, un attacco ottiene UNBLOCKABLE, questo ignora gli incrementi difensivi ma non l'armatura e gli scudi, inoltre non può essere parato. 
-                Gli scudi possono dimezzare il danno di UNBLOCKABLE ma la loro durabilità subisce il doppio del valore che hanno dimezzato. </p>
+            <p>Una volta per approccio, un attacco ottiene <b>UNBLOCKABLE</b>, questo ignora gli incrementi difensivi ma non l'armatura e gli scudi, inoltre non può essere parato. 
+                Gli scudi possono dimezzare il danno di <b>UNBLOCKABLE</b> ma la loro durabilità subisce il doppio del valore che hanno dimezzato. </p>
             <p class="flavor">"Blocca questo!"</p>
         </div>
         <div class="section">
             <h3>Improved Unblockable</h3>
-            <p>Durante un approccio, limitato ad una volta per nemico, un tuo attacco ottiene UNBLOCKABLE , questo ignora gli incrementi difensivi ma non la armatura e scudi, 
-                inoltre non può essere parato. Gli scudi possono dimezzare il danno di UNBLOCKABLE ma la loro durabilità subisce il doppio del valore che hanno dimezzato.</p>
+            <p>Durante un approccio, limitato ad una volta per nemico, un tuo attacco ottiene <b>UNBLOCKABLE</b> , questo ignora gli incrementi difensivi ma non la armatura e scudi, 
+                inoltre non può essere parato. Gli scudi possono dimezzare il danno di <b>UNBLOCKABLE</b> ma la loro durabilità subisce il doppio del valore che hanno dimezzato.</p>
             <p class="flavor">"Se non hai bloccato quello, figurati questo!"</p>
         </div>
         <div class="section">
@@ -239,82 +241,82 @@
         </div>
         <div class="section">
             <h3>Improved Counter Attack X</h3>
-            <p>Durante un approccio, limitato ad una volta per nemico, dopo avere ricevuto e risolto un attacco, puoi eseguire un attacco gratuito con X incrementi 
+            <p>Durante un approccio, limitato ad una volta per nemico, dopo avere ricevuto e risolto un attacco, puoi eseguire un attacco gratuito con <b>X</b> incrementi 
                 contro il precedente attaccante. Oppure puoi provare una manovra gratuita verso l'attaccante.</p>
             <p class="flavor">"Mi piace il rischio"</p>
         </div>
         <div class="section">
             <h3>Vigilance X</h3>
-            <p>Una volta per approccio quando subisci il primo attacco da un nemico, puoi eseguire un attacco gratuito con X incrementi 
+            <p>Una volta per approccio quando subisci il primo attacco da un nemico, puoi eseguire un attacco gratuito con <b>X</b> incrementi 
                 risolvendolo prima di quello avversario.</p>
             <p class="flavor">"Mai abbassare la guardia"</p>
         </div>
         <div class="section">
             <h3>Improved Vigilance X</h3>
             <p>Durante un approccio, limitato ad una volta per nemico, quando subisci il primo attacco da un nemico, puoi eseguire un attacco gratuito 
-                con X incrementi risolvendolo prima di quello avversario.</p>
+                con <b>X</b> incrementi risolvendolo prima di quello avversario.</p>
             <p class="flavor">"Sotomayor, sempre allerta eh"</p>
         </div>
         <div class="section">
             <h3>Double Strike X</h3>
-            <p>Una volta per approccio, dopo un attacco poi colpire una seconda volta gratuitamente con X incrementi.</p>
+            <p>Una volta per approccio, dopo un attacco poi colpire una seconda volta gratuitamente con <b>X</b> incrementi.</p>
             <p class="flavor">"Non c'è due senza tre. Eh.. ne ho tirati solo due.. "</p>
         </div>
         <div class="section">
             <h3>Triple Strike X</h3>
-            <p>Una volta per approccio, se hai DOUBLE STRIKE, puoi eseguire un terzo attacco gratuito dopo DOUBLE STRIKE con X incrementi.</p>
+            <p>Una volta per approccio, se hai <b>DOUBLE STRIKE</b>, puoi eseguire un terzo attacco gratuito dopo <b>DOUBLE STRIKE</b> con <b>X</b> incrementi.</p>
             <p class="flavor">"Eh... TRE"</p>
         </div>
         <div class="section">
             <h3>Cleave X</h3>
-            <p>Durante un approccio, un tuo attacco può ottenere CLEAVE X, dove X sono i bersagli aggiuntivi che colpisce il colpo (devono trovarsi vicini al primo). 
+            <p>Durante un approccio, un tuo attacco può ottenere <b>CLEAVE X</b>, dove <b>X</b> sono i bersagli aggiuntivi che colpisce il colpo (devono trovarsi vicini al primo). 
                 Questi bersagli aggiuntivi subiscono metà dei danni per difetto dell'attacco principale.</p>
             <p class="flavor">"Tre in un colpo!"</p>
         </div>
         <div class="section">
             <h3>Opportunist X</h3>
-            <p>Se usi un incremento per raccogliere un'arma da terra, puoi lanciarla risparmiando un incremento e aumentando il danno di X.</p>
+            <p>Se usi un incremento per raccogliere un'arma da terra, puoi lanciarla risparmiando un incremento e aumentando il danno di <b>X</b>.</p>
             <p class="flavor">"Prendi questo. Era un colpo di avvertimento"</p>
         </div>
         <div class="section">
             <h3>Grappler X</h3>
-            <p>Quando esegui una manovra ottieni X incrementi aggiuntivi alla prova.</p>
+            <p>Quando esegui una manovra ottieni <b>X</b> incrementi aggiuntivi alla prova.</p>
             <p class="flavor">"Vieni qua!"</p>
         </div>
         <div class="section">
             <h3>Unmovable</h3>
-            <p>Ottieni 4 incrementi difensivi dalle prove di manovra nemiche. La manovra SVENTRAMENTO ignora questa regola.</p>
+            <p>Ottieni 4 incrementi difensivi dalle prove di manovra nemiche. La manovra <b>SVENTRAMENTO</b> ignora questa regola.</p>
             <p class="flavor">"Hai mai provato a spostare un frigorifero? Ecco, infatti non si sposta"</p>
         </div>
         <div class="section">
             <h3>Executioner</h3>
-            <p>Quando colpisci un nemico affetto da STUN, KNOCKBACK, puoi ucciderlo direttamente pagando un solo incremento, se lo fai puoi trasformare questa 
+            <p>Quando colpisci un nemico affetto da <b>STUN</b>, <b>KNOCKBACK</b>, puoi ucciderlo direttamente pagando un solo incremento, se lo fai puoi trasformare questa 
                 uccisione in una uccisione brutale. Campioni e Villain sono esclusi da questa regola, ma subiscono 2 incrementi di danno aggiunto dai colpi con 
-                questa regola se affetti dagli status STUN, KNOCKBACK. Puoi eseguire due sole uccisioni brutali per approccio.</p>
+                questa regola se affetti dagli status <b>STUN</b>, <b>KNOCKBACK</b>. Puoi eseguire due sole uccisioni brutali per approccio.</p>
             <p class="flavor">"Quanto entusiasmo per morire così in fretta"</p>
         </div>
         <div class="section">
             <h3>Fear</h3>
-            <p>Dopo la prima uccisione brutale, o dopo 5 uccisioni, tutti i nemici che hanno visto questi brutali atti ottengono una stack di FEAR. Chi ottiene una 
-                stack di FEAR perde un incremento per stack ad attaccarti. Ogni 5 uccisioni i nemici che ti hanno nella propria linea di vista guadagnano una stack 
-                di FEAR, le uccisioni brutali dopo la prima contano solo come 2 uccisioni invece di 5. L'effetto è limitato al campo di vista nemico, se un nemico 
-                per la prima volta ottiene linea di vista, e il bersaglio con la regola FEAR è circondato da cadaveri, quest'ultimo conta come subire una stack FEAR 
+            <p>Dopo la prima uccisione brutale, o dopo 5 uccisioni, tutti i nemici che hanno visto questi brutali atti ottengono una stack di <b>FEAR</b>. Chi ottiene una 
+                stack di <b>FEAR</b> perde un incremento per stack ad attaccarti. Ogni 5 uccisioni i nemici che ti hanno nella propria linea di vista guadagnano una stack 
+                di <b>FEAR</b>, le uccisioni brutali dopo la prima contano solo come 2 uccisioni invece di 5. L'effetto è limitato al campo di vista nemico, se un nemico 
+                per la prima volta ottiene linea di vista, e il bersaglio con la regola <b>FEAR</b> è circondato da cadaveri, quest'ultimo conta come subire una stack <b>FEAR</b> 
                 per la vista dei compagni caduti.</p>
             <p class="flavor">"Tutto ciò da cui sono circondato è paura e uomini morti"<br>Variago sconosciuto</p>
         </div>
         <div class="section">
             <h3>Artifact</h3>
-            <p>Attivare un artefatto in battaglia spaventa i nemici per un approccio applicando FEAR 1 per la manifestazione della furia divina.</p>
+            <p>Attivare un artefatto in battaglia spaventa i nemici per un approccio applicando <b>FEAR 1</b> per la manifestazione della furia divina.</p>
             <p class="flavor">"È difficile mantenere la calma quando ci si trova ad affrontare qualcuno che è stato benedetto dagli dei stessi"</p>
         </div>
         <div class="section">
             <h3>Fearless</h3>
-            <p>Ignori gli effetti negativi di paura e manifestazioni divine, sei immune a FEAR e ARTIFACT.</p>
+            <p>Ignori gli effetti negativi di paura e manifestazioni divine, sei immune a <b>FEAR</b> e <b>ARTIFACT</b>.</p>
             <p class="flavor">"La strada per la gloria divina non è per i deboli di cuore"</p>
         </div>
         <div class="section">
             <h3>Fanatic X</h3>
-            <p>Quando muori puoi sferrare un ultimo attacco di X incrementi, questo attacco ottiene UNBLOCKABLE.</p>
+            <p>Quando muori puoi sferrare un ultimo attacco di <b>X</b> incrementi, questo attacco ottiene <b>UNBLOCKABLE</b>.</p>
             <p class="flavor">"Conoscendo l'inevitabile fine, perché non portare l’odiato nemico con se ad Helheim. Piuttosto che morire da vigliacchi, 
                 perché non assicurarsi una ultima uccisione per raggiungere il Valhalla"</p>
         </div>
@@ -334,13 +336,13 @@
         </div>
         <div class="section">
             <h3>Undying X</h3>
-            <p>Una forza sovrannaturale o divina impedisce la tua morte, dove X è il numero di turni che ignori le ferite sotto zero. 
+            <p>Una forza sovrannaturale o divina impedisce la tua morte, dove <b>X</b> è il numero di turni che ignori le ferite sotto zero. 
                 Se sopravvivi alla fine della battaglia conti come avere una ferita rimasta.</p>
             <p class="flavor">"Non muoiono! Perché non muoiono!?"<br>Sopravvissuto della spedizione scarlatta</p>
         </div>
         <div class="section">
             <h3>Fury</h3>
-            <p>Crei una pool Furia di X incrementi bonus, dove X è la somma di attacchi inflitti e subiti nell'approccio, ogni approccio dimezzi il valore per eccesso, 
+            <p>Crei una pool Furia di <b>X</b> incrementi bonus, dove X è la somma di attacchi inflitti e subiti nell'approccio, ogni approccio dimezzi il valore per eccesso, 
                 questo è il nuovo valore di partenza.</p>
             <p class="flavor">"Furia!"</p>
         </div>
