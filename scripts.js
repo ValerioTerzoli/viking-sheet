@@ -154,7 +154,7 @@ function save() {
 
     data["incrementCounter"] = document.getElementById("incrementCounter").value;
     data["stun"] = document.getElementById("stun").value;
-    data["knockdown"] = document.getElementById("knockdown").value;
+    data["knockdown"] = knockdownBtn.classList.contains("newActive");
     data["bleed"] = document.getElementById("bleed").value;
     data["burn"] = document.getElementById("burn").value;
 
@@ -186,7 +186,7 @@ function restore() {
 
     if (data["incrementCounter"]) document.getElementById("incrementCounter").value = data["incrementCounter"];
     if (data["stun"]) document.getElementById("stun").value = data["stun"];
-    if (data["knockdown"]) document.getElementById("knockdown").value = data["knockdown"];
+    if (data["knockdown"]) document.getElementById("knockdown").classList.add("newActive");
     if (data["bleed"]) document.getElementById("bleed").value = data["bleed"];
     if (data["burn"]) document.getElementById("burn").value = data["burn"];
 }
@@ -209,7 +209,6 @@ function reset() {
     document.getElementById("knockdown").value = "0";
     document.getElementById("bleed").value = "0";
     document.getElementById("burn").value = "0";
-
     document.getElementById("statOne").value = "None";
     document.getElementById("statTwo").value = "None";
     currentBigStat = none;
@@ -217,6 +216,7 @@ function reset() {
 
     newApproachBtn.classList.remove("newActive");
     passToCounterBtn.classList.remove("newActive");
+    knockdownBtn.classList.remove("newActive");
 
     localStorage.removeItem("pongersSheet");
     window.location.reload(true);
@@ -224,7 +224,7 @@ function reset() {
 
 document.getElementById("reset").addEventListener("click", () => {
     if (confirm("Reset all values?")) reset();
-});
+});  
 
 
 
@@ -330,4 +330,68 @@ document.querySelectorAll("input[type='number']").forEach(input => {
 
 document.querySelectorAll("textarea").forEach(ta => {
     ta.addEventListener("input", save);
+});
+
+
+
+//stun
+document.getElementById("stunImg").addEventListener("click", () => {
+    const stunCounter = document.getElementById("stun");
+    if(stunCounter.value > 0) {
+        if(confirm("Update stun?")) {
+            if(document.getElementById("incrementCounter").value < stunCounter.value) document.getElementById("incrementCounter").value = 0;
+            else document.getElementById("incrementCounter").value = document.getElementById("incrementCounter").value - stunCounter.value;
+            if(stunCounter.value < 2) stunCounter.value = 0;
+            else stunCounter.value = stunCounter.value - 2;
+            save();
+        }
+    }
+});
+
+//knockdown
+const knockdownBtn = document.getElementById("knockdown");
+knockdownBtn.addEventListener("click", () => {
+    if(knockdownBtn.classList.contains("newActive")) {
+        if(document.getElementById("incrementCounter").value >= 2) {
+            if(confirm("Spend 2 increments to get up?")) {
+                document.getElementById("incrementCounter").value = document.getElementById("incrementCounter").value - 2;
+                knockdownBtn.classList.toggle("newActive");
+            }
+        }
+        else alert("Not enough increments to get up");
+    }
+    else knockdownBtn.classList.toggle("newActive");
+    save();
+});
+
+//bleed
+document.getElementById("bleedImg").addEventListener("click", () => {
+    const bleedCounter = document.getElementById("bleed");
+    if(bleedCounter.value > 0) {
+        if(confirm("Update bleed?")) {
+            HP.value = HP.value - bleedCounter.value;
+            HP.counters.forEach((element, j) => {
+                element.classList.toggle("active", j < HP.value);
+            });
+            if(bleedCounter.value < 2) bleedCounter.value = 0;
+            else bleedCounter.value = bleedCounter.value - 2;
+            save();
+        }
+    }
+});
+
+//burn
+document.getElementById("burnImg").addEventListener("click", () => {
+    const burnCounter = document.getElementById("burn");
+    if(burnCounter.value > 0) {
+        if(confirm("Update burn?")) {
+            HP.value = HP.value - burnCounter.value;
+            HP.counters.forEach((element, j) => {
+                element.classList.toggle("active", j < HP.value);
+            });
+            if(burnCounter.value >= 1) burnCounter.value++;
+            if(burnCounter.value >= 5) burnCounter.value = burnCounter.valueAsNumber + 2;
+            save();
+        }
+    }
 });
