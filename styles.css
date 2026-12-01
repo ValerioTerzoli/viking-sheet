@@ -88,6 +88,27 @@ a {
     width: 30px;
     border-radius: 50%;
     border: 1px solid black;
+    position: relative;
+}
+
+.plusOne::after, .minusOne::after, .minusOnePlusOne::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    color: black;
+}
+.plusOne::after {
+    content: "+1";
+}
+
+.minusOne::after {
+    content: "-1";
+}
+
+.minusOnePlusOne::after {
+    content: "±1";
 }
 
 #defenceContainer {
