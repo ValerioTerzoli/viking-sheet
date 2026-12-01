@@ -339,10 +339,11 @@ document.getElementById("stunImg").addEventListener("click", () => {
     const stunCounter = document.getElementById("stun");
     if(stunCounter.value > 0) {
         if(confirm("Update stun?")) {
-            if(document.getElementById("incrementCounter").value < stunCounter.value) document.getElementById("incrementCounter").value = 0;
-            else document.getElementById("incrementCounter").value = document.getElementById("incrementCounter").value - stunCounter.value;
-            if(stunCounter.value < 2) stunCounter.value = 0;
-            else stunCounter.value = stunCounter.value - 2;
+            const increments = document.getElementById("incrementCounter");
+            if(increments.valueAsNumber < stunCounter.valueAsNumber) increments.valueAsNumber = 0;
+            else increments.valueAsNumber = increments.valueAsNumber - stunCounter.valueAsNumber;
+            if(stunCounter.valueAsNumber < 2) stunCounter.valueAsNumber = 0;
+            else stunCounter.valueAsNumber = stunCounter.valueAsNumber - 2;
             save();
         }
     }
@@ -373,8 +374,8 @@ document.getElementById("bleedImg").addEventListener("click", () => {
             HP.counters.forEach((element, j) => {
                 element.classList.toggle("active", j < HP.value);
             });
-            if(bleedCounter.value < 2) bleedCounter.value = 0;
-            else bleedCounter.value = bleedCounter.value - 2;
+            if(bleedCounter.valueAsNumber < 2) bleedCounter.valueAsNumber = 0;
+            else bleedCounter.valueAsNumber = bleedCounter.valueAsNumber - 2;
             save();
         }
     }
@@ -389,8 +390,8 @@ document.getElementById("burnImg").addEventListener("click", () => {
             HP.counters.forEach((element, j) => {
                 element.classList.toggle("active", j < HP.value);
             });
-            if(burnCounter.value >= 1 && burnCounter.value < 5) burnCounter.value++;
-            else if(burnCounter.value >= 5) burnCounter.value = burnCounter.valueAsNumber + 3;
+            if(burnCounter.valueAsNumber >= 1 && burnCounter.valueAsNumber < 5) burnCounter.valueAsNumber++;
+            else if(burnCounter.valueAsNumber >= 5) burnCounter.valueAsNumber = burnCounter.valueAsNumber + 3;
             save();
         }
     }
