@@ -389,8 +389,8 @@ document.getElementById("burnImg").addEventListener("click", () => {
             HP.counters.forEach((element, j) => {
                 element.classList.toggle("active", j < HP.value);
             });
-            if(burnCounter.value >= 1) burnCounter.value++;
-            if(burnCounter.value >= 5) burnCounter.value = burnCounter.valueAsNumber + 2;
+            if(burnCounter.value >= 1 && burnCounter.value < 5) burnCounter.value++;
+            else if(burnCounter.value >= 5) burnCounter.value = burnCounter.valueAsNumber + 3;
             save();
         }
     }
