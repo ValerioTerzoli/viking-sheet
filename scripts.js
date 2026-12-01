@@ -356,7 +356,6 @@ document.getElementById("stunImg").addEventListener("click", () => {
     }
 });
 
-
 //prone
 const proneBtn = document.getElementById("knockdown");
 proneBtn.addEventListener("click", () => {
@@ -370,4 +369,34 @@ proneBtn.addEventListener("click", () => {
         else alert("Not enough increments to get up");
     }
     else proneBtn.classList.toggle("newActive");
+});
+
+//bleed
+document.getElementById("bleedImg").addEventListener("click", () => {
+    const bleedCounter = document.getElementById("bleed");
+    if(bleedCounter.value > 0) {
+        if(confirm("Update bleed?")) {
+            HP.value = HP.value - bleedCounter.value;
+            HP.counters.forEach((element, j) => {
+                element.classList.toggle("active", j < HP.value);
+            });
+            if(bleedCounter.value < 2) bleedCounter.value = 0;
+            else bleedCounter.value = bleedCounter.value - 2;
+        }
+    }
+});
+
+//burn
+document.getElementById("burnImg").addEventListener("click", () => {
+    const burnCounter = document.getElementById("burn");
+    if(burnCounter.value > 0) {
+        if(confirm("Update burn?")) {
+            HP.value = HP.value - burnCounter.value;
+            HP.counters.forEach((element, j) => {
+                element.classList.toggle("active", j < HP.value);
+            });
+            if(burnCounter.value >= 1) burnCounter.value++;
+            if(burnCounter.value >= 5) burnCounter.value = burnCounter.valueAsNumber + 2;
+        }
+    }
 });
