@@ -244,32 +244,44 @@ function rollExploded() {
 function rollWithStats(statOne, statTwo) {
     display.innerHTML = "";
     let total = 0;
+    let isFirstLine = true;
     if(!(statOne.name == undefined)){
-        display.innerHTML += `\n${statOne.name}: `;
+        display.innerHTML += `${statOne.name}: `;
         total += rollDice(statOne.value);
+        isFirstLine = false;
     }
     if(!(statTwo.name == undefined)){
-        display.innerHTML += `\n${statTwo.name}: `;
+        if(!isFirstLine) display.innerHTML += `\n`;
+        display.innerHTML += `${statTwo.name}: `;
         total += rollDice(statTwo.value);
+        isFirstLine = false;
     }
     if(HP.value <= 24) {
+        if(!isFirstLine) display.innerHTML += `\n`;
         let adrenaline = 1;
         if(HP.value <=12) adrenaline++;
         if(HP.value <=6) adrenaline++;
-        display.innerHTML += `\nAdrenaline: `;
+        display.innerHTML += `Adrenaline: `;
         total += rollDice(adrenaline);
+        isFirstLine = false;
     }
     if(!(document.getElementById("extraDice").valueAsNumber == 0)) {
-        display.innerHTML += `\nExtra: `;
+        if(!isFirstLine) display.innerHTML += `\n`;
+        display.innerHTML += `Extra: `;
         total += rollDice(document.getElementById("extraDice").valueAsNumber);
+        isFirstLine = false;
     }
     if(newApproachBtn.classList.contains("newActive")) {
-        display.innerHTML += `\nNew Approach: `;
+        if(!isFirstLine) display.innerHTML += `\n`;
+        display.innerHTML += `New Approach: `;
         total += rollDice(1);
+        isFirstLine = false;
     }
     if(!(exploded == 0)) {
-        display.innerHTML += `\nExploded: `;
+        if(!isFirstLine) display.innerHTML += `\n`;
+        display.innerHTML += `Exploded: `;
         total += rollExploded();
+        isFirstLine = false;
     }
     displayFinal.innerHTML = `Total: ${total}`;
     displayFinal.innerHTML += `\nIncrements: ${Math.floor(total / 10)}`;
