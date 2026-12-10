@@ -72,7 +72,7 @@ a {
     justify-content: space-between;
 }
 
-#healthContainer {
+#healthCounters {
     margin: 0;
     padding: 20px;
     display: grid;
@@ -80,7 +80,7 @@ a {
     justify-content: start;
 }
 
-#healthContainer li{
+#healthCounters li{
     list-style-type: none;
     margin: 0;
     padding: 0;
@@ -121,7 +121,7 @@ a {
     align-content: start;
 }
 
-#armorContainer {
+#armorCounters {
     margin: 0;
     padding: 0;
     display: grid;
@@ -130,7 +130,7 @@ a {
     justify-content: end;
 }
 
-#armorContainer li{
+#armorCounters li{
     box-sizing: border-box;
     list-style-type: none;
     margin: 0;

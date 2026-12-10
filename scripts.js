@@ -1,3 +1,56 @@
+////counter constructor
+
+const counters = (() => {
+
+    function makeCounterObj(name) {
+        let value = 0;
+        
+        const countersSelector = [...document.querySelectorAll("#" + name.toLowerCase + "Counters li")];
+        
+        const changeSelectorOrder = () => {
+            const arrOne = countersSelector.splice(5);
+            const arrTwo = countersSelector.splice(0, 5);
+            countersSelector = [...arrOne, ...arrTwo];
+        };
+
+        const getCountersSelector = () => countersSelector;
+        return {name, value, changeSelectorOrder, getCountersSelector}
+    }
+
+    function getStatNames(containerName) {
+        const selectorArr = [...document.querySelectorAll("#" + containerName + " .statName")];
+        let returnArr = [];
+        selectorArr.forEach((element) => returnArr.push(element.textContent));
+        return returnArr;
+    }
+
+    let HP = makeCounterObj("HP");
+    let armor = makeCounterObj("Armor");
+    let statsBig = [];
+    getStatNames("statContainerMiddle").forEach((name) => statsBig.push(makeCounterObj(name)));
+    let statsSmall = [];
+    getStatNames("statContainerTop").forEach((name) => statsBig.push(makeCounterObj(name)));
+    statsSmall.forEach((obj) => obj.changeSelectorOrder());
+    getStatNames("statContainerBottom").forEach((name) => statsBig.push(makeCounterObj(name)));
+
+
+
+})();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function addToggleCounters(obj){
     const array = obj.counters;
     array.forEach((counter, i) => {
@@ -37,7 +90,7 @@ function changeOrder(string) {
 let HP = {
     name: "HP",
     value: 0,
-    counters: [...document.querySelectorAll("#healthContainer li")]
+    counters: [...document.querySelectorAll("#healthCounters li")]
 };
 addToggleCounters(HP);
 
@@ -45,7 +98,7 @@ addToggleCounters(HP);
 
 let armor = {
     name: "Armor",
-    counters: armorCounters = [...document.querySelectorAll("#armorContainer li")]
+    counters: armorCounters = [...document.querySelectorAll("#armorCounters li")]
 };
 addToggleCounters(armor);
 
