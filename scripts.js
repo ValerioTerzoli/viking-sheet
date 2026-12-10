@@ -5,12 +5,10 @@ const counters = (() => {
     function makeCounterObj(name) {
         let value = 0;
         
-        const countersSelector = [...document.querySelectorAll("#" + name.toLowerCase + "Counters li")];
+        let countersSelector = [...document.querySelectorAll("#" + name.toLowerCase() + "Counters li")];
         
         const changeSelectorOrder = () => {
-            const arrOne = countersSelector.splice(5);
-            const arrTwo = countersSelector.splice(0, 5);
-            countersSelector = [...arrOne, ...arrTwo];
+            countersSelector = [...countersSelector.slice(5), ...countersSelector.slice(0, 5)];
         };
 
         const getCountersSelector = () => countersSelector;
@@ -29,56 +27,51 @@ const counters = (() => {
     let statsBig = [];
     getStatNames("statContainerMiddle").forEach((name) => statsBig.push(makeCounterObj(name)));
     let statsSmall = [];
-    getStatNames("statContainerTop").forEach((name) => statsBig.push(makeCounterObj(name)));
+    getStatNames("statContainerTop").forEach((name) => statsSmall.push(makeCounterObj(name)));
     statsSmall.forEach((obj) => obj.changeSelectorOrder());
-    getStatNames("statContainerBottom").forEach((name) => statsBig.push(makeCounterObj(name)));
+    getStatNames("statContainerBottom").forEach((name) => statsSmall.push(makeCounterObj(name)));
 
+    function addToggleCounters(obj){
+        const array = obj.getCountersSelector();
+        array.forEach((counter, i) => {
+            counter.addEventListener("mouseenter", () => {
+                array.forEach((element, j) => element.classList.toggle("hover", j <= i));
+            });
+            counter.addEventListener("mouseleave", () => {
+                array.forEach((element) => element.classList.remove("hover"))
+            });
+            counter.addEventListener("click", () => {
+                const isLastActive =
+                    counter.classList.contains("active") &&
+                    (i === array.length - 1 || !array[i + 1].classList.contains("active"));
+                if(isLastActive){
+                    array[i].classList.remove("active");
+                    obj.value = i;
+                }
+                else {
+                    array.forEach((element, j) => {
+                        element.classList.toggle("active", j <= i);
+                        obj.value = i + 1;
+                    });
+                }
+                save();
+            });
+        });
+    }
 
+    addToggleCounters(HP);
+    addToggleCounters(armor);
+    statsBig.forEach((stat) => addToggleCounters(stat));
+    statsSmall.forEach((stat) => addToggleCounters(stat));
 
+    return {HP, armor, statsBig, statsSmall};
 })();
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-function addToggleCounters(obj){
-    const array = obj.counters;
-    array.forEach((counter, i) => {
-        counter.addEventListener("mouseenter", () => {
-            array.forEach((element, j) => element.classList.toggle("hover", j <= i));
-        });
-        counter.addEventListener("mouseleave", () => {
-            array.forEach((element) => element.classList.remove("hover"))
-        });
-        counter.addEventListener("click", () => {
-            const isLastActive =
-                counter.classList.contains("active") &&
-                (i === array.length - 1 || !array[i + 1].classList.contains("active"));
-            if(isLastActive){
-                array[i].classList.remove("active");
-                if(!(obj.value === undefined)) obj.value = i;
-            }
-            else {
-                array.forEach((element, j) => {
-                    element.classList.toggle("active", j <= i);
-                    if(!(obj.value === undefined)) obj.value = i + 1;
-                });
-            }
-            save();
-        });
-    });
-}
-
+/*
 function changeOrder(string) {
     const arrOne = [...document.querySelectorAll("#" + string + " li")].splice(5);
     const arrTwo = [...document.querySelectorAll("#" + string + " li")].splice(0, 5);
@@ -177,14 +170,16 @@ let statsSmall = [
     counters: [...document.querySelectorAll("#insightCounters li")]}
 ];
 
-statsSmall.forEach((obj) => addToggleCounters(obj));
+statsSmall.forEach((obj) => addToggleCounters(obj));*/
+
+
 
 // Unified list of all counter groups from the object declarations
 const allGroups = [
-    { key: "health", obj: HP },
-    { key: "armor", obj: armor },
-    ...statsBig.map((obj, i) => ({ key: obj.name.toLowerCase(), obj })),
-    ...statsSmall.map((obj, i) => ({ key: obj.name.toLowerCase(), obj })),
+    { key: "health", obj: counters.HP },
+    { key: "armor", obj: counters.armor },
+    ...counters.statsBig.map((obj, i) => ({ key: obj.name.toLowerCase(), obj })),
+    ...counters.statsSmall.map((obj, i) => ({ key: obj.name.toLowerCase(), obj })),
 ];
 
 // --- SAVE ---
@@ -223,7 +218,7 @@ function restore() {
 
     allGroups.forEach(({ key, obj }) => {
         const count = data[key] || 0;
-        obj.counters.forEach((c, i) => c.classList.toggle("active", i < count));
+        obj.getCountersSelector().forEach((c, i) => c.classList.toggle("active", i < count));
         obj.value = count;
     });
 
@@ -249,7 +244,7 @@ restore();
 // --- RESET ---
 function reset() {
     allGroups.forEach(({ obj }) => {
-        obj.counters.forEach(c => c.classList.remove("active", "hover"));
+        obj.getCountersSelector().forEach(c => c.classList.remove("active", "hover"));
         obj.value = 0;
     });
 
