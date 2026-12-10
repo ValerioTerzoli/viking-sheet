@@ -72,7 +72,7 @@ a {
     justify-content: space-between;
 }
 
-#healthCounters {
+#hpCounters {
     margin: 0;
     padding: 20px;
     display: grid;
@@ -80,7 +80,7 @@ a {
     justify-content: start;
 }
 
-#healthCounters li{
+#hpCounters li{
     list-style-type: none;
     margin: 0;
     padding: 0;
