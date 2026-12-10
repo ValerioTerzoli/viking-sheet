@@ -1,3 +1,4 @@
+//each input dispatches autosave event
 const autosave = new CustomEvent("autosave");
 
 ////counter constructor
@@ -272,16 +273,6 @@ const counters = (() => {
 })();
 
 
-
-
-
-
-
-
-
-
-
-
 document.querySelectorAll("input[type='number']").forEach(input => {
     input.addEventListener("input",() => document.dispatchEvent(autosave));
 });
@@ -326,11 +317,11 @@ knockdownBtn.addEventListener("click", () => {
 //bleed
 document.getElementById("bleedImg").addEventListener("click", () => {
     const bleedCounter = document.getElementById("bleed");
-    if(bleedCounter.value > 0) {
+    if(bleedCounter.valueAsNumber > 0) {
         if(confirm("Update bleed?")) {
-            HP.value = HP.value - bleedCounter.value;
-            HP.counters.forEach((element, j) => {
-                element.classList.toggle("active", j < HP.value);
+            counters.HP.value = counters.HP.value - bleedCounter.valueAsNumber;
+            counters.HP.getCountersSelector().forEach((element, j) => {
+                element.classList.toggle("active", j < counters.HP.value);
             });
             if(bleedCounter.valueAsNumber < 2) bleedCounter.valueAsNumber = 0;
             else bleedCounter.valueAsNumber = bleedCounter.valueAsNumber - 2;
@@ -342,11 +333,11 @@ document.getElementById("bleedImg").addEventListener("click", () => {
 //burn
 document.getElementById("burnImg").addEventListener("click", () => {
     const burnCounter = document.getElementById("burn");
-    if(burnCounter.value > 0) {
+    if(burnCounter.valueAsNumber > 0) {
         if(confirm("Update burn?")) {
-            HP.value = HP.value - burnCounter.value;
-            HP.counters.forEach((element, j) => {
-                element.classList.toggle("active", j < HP.value);
+            counters.HP.value = counters.HP.value - burnCounter.valueAsNumber;
+            counters.HP.getCountersSelector().forEach((element, j) => {
+                element.classList.toggle("active", j < counters.HP.value);
             });
             if(burnCounter.valueAsNumber >= 1 && burnCounter.valueAsNumber < 5) burnCounter.valueAsNumber++;
             else if(burnCounter.valueAsNumber >= 5) burnCounter.valueAsNumber = burnCounter.valueAsNumber + 3;
