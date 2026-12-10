@@ -154,10 +154,9 @@ const counters = (() => {
     document.addEventListener("autosave", save);
     restore();
 
-    document.getElementById("reset").addEventListener("click", () => {
-        if (confirm("Reset all values?")) reset();
-    });
-})();
+document.getElementById("reset").addEventListener("click", () => {
+    if (confirm("Reset all values?")) reset();
+});
 
 
 
