@@ -2,6 +2,7 @@
 
 const counters = (() => {
 
+    //factory function to make an object for all elements with counters
     function makeCounterObj(name) {
         let value = 0;
         
@@ -15,13 +16,14 @@ const counters = (() => {
         return {name, value, changeSelectorOrder, getCountersSelector}
     }
 
+    //function to return an array of all names of stats inside selected statContainer
     function getStatNames(containerName) {
-        const selectorArr = [...document.querySelectorAll("#" + containerName + " .statName")];
         let returnArr = [];
-        selectorArr.forEach((element) => returnArr.push(element.textContent));
+        [...document.querySelectorAll("#" + containerName + " .statName")].forEach((element) => returnArr.push(element.textContent));
         return returnArr;
     }
 
+    //declaration of all objects
     let HP = makeCounterObj("HP");
     let armor = makeCounterObj("Armor");
     let statsBig = [];
@@ -31,6 +33,7 @@ const counters = (() => {
     statsSmall.forEach((obj) => obj.changeSelectorOrder());
     getStatNames("statContainerBottom").forEach((name) => statsSmall.push(makeCounterObj(name)));
 
+    //function to add event listeners to GUI for counters
     function addToggleCounters(obj){
         const array = obj.getCountersSelector();
         array.forEach((counter, i) => {
