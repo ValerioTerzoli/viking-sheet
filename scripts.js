@@ -139,7 +139,6 @@ const counters = (() => {
         document.getElementById("extraDice").value = "0";
         document.getElementById("incrementCounter").value = "0";
         document.getElementById("stun").value = "0";
-        document.getElementById("knockdown").value = "0";
         document.getElementById("bleed").value = "0";
         document.getElementById("burn").value = "0";
         document.getElementById("statOne").value = "None";
