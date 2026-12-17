@@ -151,6 +151,11 @@ ul {
   transform: scale(1.08);
 }
 
+#hpCounters li.boneBreak.active,
+#hpCounters li.boneBreak.hover {
+  background-image: none;
+}
+
 .boneBreak {
     background-image: url('images/brokenBone.png');
     background-size: contain;
