@@ -15,6 +15,544 @@
         font-weight: 400;
         font-display: swap;
         src: url('https://cdn.jsdelivr.net/fontsource/fonts/megrim@5.3.0/latin-400-normal.woff2') format('woff2');
+        }
+
+        :root {
+        --bg-header: rgb(64, 64, 64);
+        --bg-sheet: rgb(106, 106, 106);
+        --bg-roller: rgb(122, 122, 122);
+        --bg-textarea: rgb(128, 128, 128);
+        --bg-stat-band: rgb(174, 174, 174);
+        --bg-stat-middle: rgb(162, 162, 162);
+        --bg-input: rgb(174, 174, 174);
+
+        --ink-dark: rgb(20, 20, 20);
+        --ink-light: rgb(245, 245, 245);
+        --border-dark: rgba(0, 0, 0, 0.65);
+        --border-subtle: rgba(0, 0, 0, 0.25);
+
+        --hover-fill: rgba(0, 0, 0, 0.22);
+        --active-fill: rgba(24, 24, 24, 0.82);
+        --btn-active-bg: rgb(74, 74, 74);
+        --btn-active-text: rgb(225, 225, 225);
+        }
+
+        *, *::before, *::after {
+        box-sizing: border-box;
+        }
+
+        body {
+        font-family: 'Megrim', sans-serif;
+        color: var(--ink-dark);
+        background-color: var(--bg-sheet);
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        grid-template-rows: auto 1fr;
+        grid-template-areas: 
+            "header header"
+            "sheet  diceRoller";
+        height: 100vh;
+        overflow: hidden;
+        letter-spacing: 0.03em;
+        }
+
+        ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        }
+
+        /* --- Custom Scrollbars --- */
+        ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.15);
+        }
+        ::-webkit-scrollbar-thumb {
+        background: var(--bg-header);
+        border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+        background: rgb(42, 42, 42);
+        }
+
+        /* --- Header --- */
+        #header {
+        grid-area: header;
+        display: flex;
+        justify-content: space-between;
+        background-color: var(--bg-header);
+        border-bottom: 1px solid var(--border-dark);
+        z-index: 10;
+        }
+
+        .right, .left {
+        flex: 1;
+        display: flex;
+        }
+
+        .right {
+        justify-content: flex-end;
+        }
+
+        #header a {
+        color: var(--ink-light);
+        background-color: transparent;
+        text-decoration: none;
+        padding: 14px 28px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        #header a:hover {
+        background-color: rgb(48, 48, 48);
+        }
+
+        .left a {
+        border-right: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .right a {
+        border-left: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        /* --- Main Character Sheet --- */
+        #sheet {
+        grid-area: sheet;
+        background-color: var(--bg-sheet);
+        overflow-y: auto;
+        padding-bottom: 40px;
+        }
+
+        #topSheetContainer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px;
+        }
+
+        /* HP Counters */
+        #hpCounters {
+            margin: 0;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(25, 30px);
+            justify-content: start;
+        }
+
+        #hpCounters li {
+        height: 30px;
+        width: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--ink-dark);
+        background-color: rgba(255, 255, 255, 0.08);
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.12s ease, background-color 0.15s ease;
+        }
+
+        #hpCounters li:hover {
+        transform: scale(1.08);
+        }
+
+        .plusOne::after, .minusOne::after, .minusOnePlusOne::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 25px;
+            color: black;
+        }
+        .plusOne::after {
+            content: "+1";
+        }
+
+        .minusOne::after {
+            content: "-1";
+        }
+
+        .minusOnePlusOne::after {
+            content: "±1";
+        }
+
+        /* Defence, Armor, Shield & Reflex */
+        #defenceContainer {
+        display: grid;
+        grid-template-columns: 32px repeat(3, 48px);
+        gap: 6px;
+        align-items: center;
+        }
+
+        #armorCounters {
+        display: grid;
+        grid-template-rows: repeat(5, 11px);
+        gap: 4px;
+        }
+
+        #armorCounters li {
+        height: 11px;
+        width: 32px;
+        border: 1px solid var(--ink-dark);
+        background-color: rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        }
+
+        #shieldDurabilityContainer, #reflexContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        }
+
+        #defenceContainer input[type="number"] {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--ink-dark);
+        border: 1px solid var(--ink-dark);
+        font-family: 'Megrim', sans-serif;
+        font-weight: bold;
+        text-align: center;
+        width: 48px;
+        transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        #defenceContainer input[type="number"]:focus {
+        outline: none;
+        background-color: rgba(255, 255, 255, 0.25);
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25);
+        }
+
+        #shieldDurabilityContainer #current,
+        #reflexContainer #current {
+        height: 44px;
+        font-size: 1.1rem;
+        }
+
+        #shieldDurabilityContainer #max,
+        #reflexContainer #max {
+        height: 24px;
+        font-size: 0.85rem;
+        }
+
+        #shieldValue {
+        height: 71px !important;
+        font-size: 1.35rem !important;
+        }
+
+        /* --- Stats Block --- */
+        #statContainerTop, #statContainerBottom {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 8px 5px;
+        place-items: center;
+        background-color: var(--bg-stat-band);
+        }
+
+        #statContainerTop {
+        padding: 20px 10px 10px 10px;
+        border-top: 1px solid var(--border-subtle);
+        }
+
+        #statContainerBottom {
+        padding: 10px 10px 20px 10px;
+        border-bottom: 1px solid var(--border-subtle);
+        }
+
+        #statContainerTop .statContainer,
+        #statContainerBottom .statContainer {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1px;
+        }
+
+        #statContainerTop .statName,
+        #statContainerBottom .statName {
+        font-size: 0.95rem;
+        font-weight: bold;
+        text-align: center;
+        }
+
+        #statContainerMiddle {
+        padding: 20px 16px;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 6px;
+        place-items: center;
+        background-color: var(--bg-stat-middle);
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        }
+
+        #statContainerMiddle .statContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        }
+
+        #statContainerMiddle .statName {
+        font-size: 1.25rem;
+        font-weight: bold;
+        }
+
+        .statContainer li {
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        border: 1px solid var(--ink-dark);
+        background-color: rgba(255, 255, 255, 0.15);
+        cursor: pointer;
+        transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+
+        .statContainer li:hover {
+        transform: scale(1.15);
+        }
+
+        /* JS Hover & Active States */
+        .hover {
+        background-color: var(--hover-fill) !important;
+        }
+
+        .active {
+        background-color: var(--active-fill) !important;
+        }
+
+        /* --- Keywords & Mechanics --- */
+        #titles {
+        display: flex;
+        gap: 24px;
+        padding: 20px 20px 8px 20px;
+        }
+
+        #titles h2 {
+        flex: 1;
+        margin: 0;
+        font-size: 1.4rem;
+        border-bottom: 1px solid var(--border-subtle);
+        padding-bottom: 4px;
+        }
+
+        #text {
+        display: flex;
+        gap: 24px;
+        padding: 0 20px;
+        }
+
+        textarea {
+        flex: 1;
+        min-height: 180px;
+        resize: none;
+        field-sizing: content;
+        padding: 12px;
+        border: 1px solid var(--border-subtle);
+        background-color: var(--bg-textarea);
+        color: var(--ink-dark);
+        font-family: 'Philosopher', sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+        transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        textarea:focus {
+        outline: none;
+        background-color: rgb(138, 138, 138);
+        border-color: var(--ink-dark);
+        }
+
+        /* --- Right Panel: Dice Roller --- */
+        #diceRoller {
+        background-color: var(--bg-roller);
+        border-left: 4px solid rgba(0, 0, 0, 0.45);
+        padding: 14px;
+        grid-area: diceRoller;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow-y: auto;
+        }
+
+        #topRoller {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        grid-template-areas: 
+            ". ."
+            ". ."
+            "passToCounter passToCounter"
+            "roll roll"
+            "display display"
+            "fDisplay fDisplay";
+        }
+
+        .diceInput {
+        background-color: var(--bg-input);
+        color: var(--ink-dark);
+        border: 1px solid rgb(68, 68, 68);
+        font-family: 'Megrim', sans-serif;
+        font-weight: bold;
+        width: 100%;
+        min-height: 38px;
+        font-size: clamp(0.95rem, 0.5rem + 0.5vw, 1.1rem);
+        padding: 6px 8px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .diceInput:hover {
+        background-color: rgb(188, 188, 188);
+        border-color: var(--ink-dark);
+        }
+
+        .diceInput:focus {
+        outline: none;
+        border-color: var(--ink-dark);
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+        }
+
+        #passToCounter {
+        grid-area: passToCounter;
+        }
+
+        .newActive {
+        background-color: var(--btn-active-bg) !important;
+        color: var(--btn-active-text) !important;
+        border-color: var(--ink-dark) !important;
+        }
+
+        #extraDice {
+        text-align: center;
+        cursor: text;
+        }
+
+        #rollBtn {
+        grid-area: roll;
+        width: 65%;
+        height: 52px;
+        justify-self: center;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        }
+
+        #rollBtn:active {
+        transform: translateY(1px);
+        }
+
+        #display, #displayFinal {
+        white-space: pre-line;
+        background-color: rgba(0, 0, 0, 0.12);
+        border: 1px solid var(--border-subtle);
+        padding: 8px 10px;
+        font-size: clamp(0.95rem, 0.7rem + 0.4vw, 1.2rem);
+        line-height: 1.4;
+        }
+
+        #display:empty, #displayFinal:empty {
+        display: none;
+        }
+
+        #display {
+        grid-area: display;
+        margin-top: 4px;
+        }
+
+        #displayFinal {
+        grid-area: fDisplay;
+        font-weight: bold;
+        background-color: rgba(0, 0, 0, 0.2);
+        border-color: var(--border-dark);
+        }
+
+        /* --- Bottom Roller: Increments & Status --- */
+        #bottomRoller {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-subtle);
+        }
+
+        #increments {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.6rem;
+        font-weight: bold;
+        }
+
+        #incrementCounter {
+        width: 4.5rem;
+        height: 3.4rem;
+        text-align: center;
+        font-size: 1.85rem;
+        cursor: text;
+        }
+
+        #statusCounters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        place-items: center;
+        }
+
+        #statusCounters img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+        }
+
+        #statusCounters img:hover {
+        transform: scale(1.1);
+        }
+
+        #statusCounters .diceInput {
+        width: 100%;
+        text-align: center;
+        font-size: 1.25rem;
+        padding: 4px;
+        }
+
+        #statusCounters #knockdown {
+        font-size: 1.2rem;
+        padding: 4px 6px;
+        }
+
+        /* --- Responsive Breakpoint --- */
+        @media (max-width: 1100px) {
+        body {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+            "header"
+            "sheet"
+            "diceRoller";
+            height: auto;
+            overflow: auto;
+        }
+
+        #diceRoller {
+            border-left: none;
+            border-top: 4px solid rgba(0, 0, 0, 0.45);
+        }
+        }
+    </style>
+    <style>
+        @font-face {
+        font-family: 'Megrim';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('https://cdn.jsdelivr.net/fontsource/fonts/megrim@5.3.0/latin-400-normal.woff2') format('woff2');
         } 
 
         body {
@@ -416,10 +954,12 @@
     <div id="sheet">
         <div id="topSheetContainer">
             <ul id="hpCounters">
-                <!--30 li to signify health points-->
-                <li></li><li></li><li></li><li></li><li></li><li></li><li class="minusOnePlusOne"></li><li></li><li></li><li></li>
-                <li></li><li></li><li class="plusOne"></li><li></li><li></li><li></li><li></li><li></li><li class="minusOne"></li><li></li>
-                <li></li><li></li><li></li><li></li><li class="plusOne"></li><li></li><li></li><li></li><li></li><li></li>
+                <!--50 li to signify health points-->
+                <li></li><li></li><li></li><li></li><li></li><li class="boneBreak"></li><li></li><li></li><li></li><li></li>
+                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                <li class="boneBreak"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                <li></li><li></li><li></li><li></li><li></li><li class="boneBreak"></li><li></li><li></li><li></li><li></li>
+                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
             </ul>
             <div id="defenceContainer">
                 <ul id="armorCounters">
