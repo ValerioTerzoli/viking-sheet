@@ -138,10 +138,10 @@
             padding: 20px;
         }
 
-        /* HP Counters (50 HP -> 25x2 grid) */
+        /* HP Counters (30 HP -> 15x2 grid) */
         #hpCounters {
             display: grid;
-            grid-template-columns: repeat(25, 30px);
+            grid-template-columns: repeat(15, 30px);
             gap: 1px;
             justify-content: start;
         }
@@ -161,16 +161,32 @@
             transform: scale(1.08);
         }
 
-        .boneBreak {
-            background-image: url('images/brokenBone.png');
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+        .plusOne::after, .minusOne::after, .minusOnePlusOne::after {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--ink-dark);
+            pointer-events: none;
         }
 
-        #hpCounters li.boneBreak.active {
-            background-image: none;
+        #hpCounters li.active::after,
+        #hpCounters li.hover::after {
+            content: none;
         }
+
+        .plusOne::after {
+            content: "+1";
+        }
+
+        .minusOne::after {
+            content: "-1";
+        }
+        .minusOnePlusOne::after {
+            content: "±1";
+        }        
 
         /* Defence, Armor, Shield & Reflex */
         #defenceContainer {
@@ -535,7 +551,7 @@
             border-top: 4px solid rgba(0, 0, 0, 0.45);
             }
         }
-</style>
+    </style>
 </head>
 <body>
     <div id="header">
@@ -551,12 +567,10 @@
     <div id="sheet">
         <div id="topSheetContainer">
             <ul id="hpCounters">
-                <!--50 li to signify health points-->
-                <li></li><li></li><li></li><li></li><li></li><li class="boneBreak"></li><li></li><li></li><li></li><li></li>
-                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-                <li class="boneBreak"></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-                <li></li><li></li><li></li><li></li><li></li><li class="boneBreak"></li><li></li><li></li><li></li><li></li>
-                <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+                <!--30 li to signify health points-->
+                <li></li><li></li><li></li><li></li><li></li><li></li><li class="minusOnePlusOne"></li><li></li><li></li><li></li>
+                <li></li><li></li><li class="plusOne"></li><li></li><li></li><li></li><li></li><li></li><li class="minusOne"></li><li></li>
+                <li></li><li></li><li></li><li></li><li class="plusOne"></li><li></li><li></li><li></li><li></li><li></li>
             </ul>
             <div id="defenceContainer">
                 <ul id="armorCounters">
